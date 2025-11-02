@@ -1,0 +1,30 @@
+@{
+    ViewBag.Title = "Admin Login";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+<h2>Admin Login</h2>
+@using (Html.BeginForm()) {
+    @Html.AntiForgeryToken()
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.Label("username", "User", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <input type="text" name="username" class="form-control" />
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.Label("password", "Password", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <input type="password" name="password" class="form-control" />
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Login" class="btn btn-primary" />
+            </div>
+        </div>
+        @if(ViewBag.Error != null){
+            <div class="alert alert-danger">@ViewBag.Error</div>
+        }
+    </div>
+}

@@ -1,0 +1,5 @@
+@model WebBanQuanAo_Main_.Models.Product
+@{ Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml"; ViewBag.Title = "Xóa sản phẩm"; }
+<h2>Xóa sản phẩm</h2>
+<div><h4>@Model.NamePro</h4><p>Bạn có chắc muốn xóa không?</p></div>
+@using (Html.BeginForm()) { @Html.AntiForgeryToken() @Html.HiddenFor(m => m.ProductID) <input type="submit" value="Xóa" class="btn btn-danger" /> | @Html.ActionLink("Hủy","Index") }

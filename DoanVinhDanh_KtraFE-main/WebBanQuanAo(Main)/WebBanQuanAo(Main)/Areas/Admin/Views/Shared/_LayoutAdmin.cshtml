@@ -1,0 +1,42 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Quản lý cửa hàng - @ViewBag.Title</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <style>
+        .admin-sidebar { width:200px; float:left; }
+        .admin-content { margin-left:220px; }
+    </style>
+</head>
+<body>
+    <div class="navbar navbar-inverse">
+        <div class="container">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="@Url.Action("Index","Dashboard", new { area = "Admin" })">Quản lý cửa hàng</a>
+            </div>
+            <ul class="nav navbar-nav navbar-right">
+                <li>@Html.ActionLink("Trang chính", "Index", "Home", new { area = "" }, null)</li>
+                <li>@Html.ActionLink("Đăng xuất", "Logout", "AdminAccount", new { area = "Admin" }, null)</li>
+            </ul>
+        </div>
+    </div>
+    <div class="container">
+        <div class="admin-sidebar">
+            <ul class="nav nav-pills nav-stacked">
+                <li>@Html.ActionLink("Dashboard", "Index", "Dashboard", new { area = "Admin" }, null)</li>
+                <li>@Html.ActionLink("Quản lý sản phẩm", "Index", "Product", new { area = "Admin" }, null)</li>
+            </ul>
+        </div>
+        <div class="admin-content">
+            @RenderBody()
+        </div>
+    </div>
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+</body>
+</html>

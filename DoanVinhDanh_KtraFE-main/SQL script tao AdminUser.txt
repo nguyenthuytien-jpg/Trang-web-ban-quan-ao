@@ -1,0 +1,22 @@
+//Thêm vào SQL script rồi chạy
+USE DBQLQuanAo;
+GO
+
+-- Kiểm tra và thêm tài khoản Admin mặc định
+IF NOT EXISTS (SELECT 1 FROM dbo.AdminUser WHERE NameUser = 'AdminUser')
+BEGIN
+    INSERT INTO dbo.AdminUser (NameUser, PasswordUser, RoleUser)
+    VALUES ('AdminUser', '123', 'Admin');
+    PRINT 'Đã thêm tài khoản vào bảng AdminUser.';
+END
+ELSE
+BEGIN
+    PRINT 'Tài khoản AdminUser đã tồn tại, không cần thêm.';
+END
+GO
+
+///////
+Ket qua dang nhap->
+
+Username: AdminUser
+Password: 123
